@@ -12,7 +12,7 @@ You'll see these visits in the Channelized console under Sessions, as verified a
 npm i @42a/agents
 ```
 
-Your company key is in the console under **Publish**. Companies in the US region add `region: 'us'`.
+Your company key is in the console under **Publish**. It's the only setting you need, in any region.
 
 ## Next.js
 
@@ -100,7 +100,6 @@ if (sent) waitUntil(sent); // the send never rejects
 | Option     | Default            | What it does                                     |
 | ---------- | ------------------ | ------------------------------------------------ |
 | `key`      | (required)         | Your company key.                                |
-| `region`   | `'eu'`             | `'eu'` or `'us'`: the region your company is in. |
 | `site`     | the request origin | Your public address, for servers behind a proxy. |
 | `endpoint` |                    | Sends pages to another address (for testing).    |
 | `fetch`    | global `fetch`     | Your own `fetch` (for testing).                  |

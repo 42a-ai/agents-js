@@ -15,16 +15,15 @@ function recorder() {
 }
 
 describe('agentsEndpoint', () => {
-  test('defaults to the EU edge', () => {
+  test('one address for every region', () => {
     expect(agentsEndpoint({ key: 'acme' })).toBe('https://edge.eu.channelized.ai/v1/acme/pap-page');
   });
-  test('US region and endpoint override', () => {
-    expect(agentsEndpoint({ key: 'a b', region: 'us' })).toBe('https://edge.us.channelized.ai/v1/a%20b/pap-page');
+  test('endpoint override', () => {
+    expect(agentsEndpoint({ key: 'a b' })).toBe('https://edge.eu.channelized.ai/v1/a%20b/pap-page');
     expect(agentsEndpoint({ key: 'x', endpoint: 'https://e.test/p' })).toBe('https://e.test/p');
   });
-  test('needs a key and a known region', () => {
+  test('needs a key', () => {
     expect(() => agentsEndpoint({ key: '' })).toThrow();
-    expect(() => agentsEndpoint({ key: 'x', region: 'ap' as never })).toThrow();
   });
 });
 

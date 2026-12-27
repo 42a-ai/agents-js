@@ -6,13 +6,9 @@
  * waits on us, and a failure on our side never reaches your visitors.
  */
 
-export type Region = 'eu' | 'us';
-
 export interface AgentsOptions {
   /** Your company key, as shown in the console under Publish. */
   key: string;
-  /** The region your company is in. Defaults to `eu`. */
-  region?: Region;
   /** Your main website, such as `https://www.example.com`. Set it when your server sits behind a proxy and sees its
    * own address instead of the public one. Defaults to the request's own origin. */
   site?: string;
@@ -34,13 +30,12 @@ const MAX_VERSION = 32;
 const MAX_URL = 2_048;
 const TIMEOUT_MS = 2_000;
 
-/** Where pages go: the edge's `pap-page` route for your company. */
+/** Where pages go: the edge's `pap-page` route for your company, whatever its region. */
 export function agentsEndpoint(options: AgentsOptions): string {
   if (options.endpoint) return options.endpoint;
   if (!options.key) throw new Error('@42a/agents: `key` is required');
-  const region = options.region ?? 'eu';
-  if (region !== 'eu' && region !== 'us') throw new Error(`@42a/agents: unknown region "${String(region)}"`);
-  return `https://edge.${region}.channelized.ai/v1/${encodeURIComponent(options.key)}/pap-page`;
+  // One address for every region: the edge passes a page on to the company's own region.
+  return `https://edge.eu.channelized.ai/v1/${encodeURIComponent(options.key)}/pap-page`;
 }
 
 /** What we send for a request, or null when it isn't a personal agent's page fetch. */
