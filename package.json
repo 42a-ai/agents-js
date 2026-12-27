@@ -1,0 +1,37 @@
+{
+  "name": "@42a/agents",
+  "version": "0.1.0",
+  "description": "Recognize personal agents (PAP, Poppy-Session) on your website's pages with Channelized: middleware for Next.js, Vercel, Netlify, Cloudflare Workers, Hono and Node.",
+  "keywords": ["pap", "personal-agent-protocol", "poppy", "ai-agents", "middleware", "nextjs", "cloudflare-workers", "hono", "express", "channelized"],
+  "homepage": "https://docs.channelized.ai/docs/console/publish",
+  "repository": { "type": "git", "url": "git+https://github.com/42a-ai/agents-js.git" },
+  "bugs": { "url": "https://github.com/42a-ai/agents-js/issues" },
+  "license": "MIT",
+  "author": "42A <support@42a.ai>",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./next": { "types": "./dist/next.d.ts", "default": "./dist/next.js" },
+    "./vercel": { "types": "./dist/vercel.d.ts", "default": "./dist/vercel.js" },
+    "./netlify": { "types": "./dist/netlify.d.ts", "default": "./dist/netlify.js" },
+    "./cloudflare": { "types": "./dist/cloudflare.d.ts", "default": "./dist/cloudflare.js" },
+    "./hono": { "types": "./dist/hono.d.ts", "default": "./dist/hono.js" },
+    "./node": { "types": "./dist/node.d.ts", "default": "./dist/node.js" },
+    "./package.json": "./package.json"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "check-types": "tsc --noEmit",
+    "test": "bun test",
+    "prepublishOnly": "npm run check-types && npm run build"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.2.0",
+    "typescript": "^5.6.0"
+  }
+}
