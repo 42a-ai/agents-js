@@ -1,6 +1,6 @@
 {
   "name": "@42a/agents",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Recognize personal agents (PAP, Poppy-Session) on your website's pages with Channelized: middleware for Next.js, Vercel, Netlify, Cloudflare Workers, Hono and Node.",
   "keywords": ["pap", "personal-agent-protocol", "poppy", "ai-agents", "middleware", "nextjs", "cloudflare-workers", "hono", "express", "channelized"],
   "homepage": "https://docs.channelized.ai/docs/console/publish",
